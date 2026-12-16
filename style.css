@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  }
+
+body {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+background: #f5efff;
+padding: 20px;
+}
+
+h1 {
+color: #35204d;
+margin-bottom: 20px;
+font-size: 30px;
+}
+
+.calculator {
+width: 100%;
+max-width: 420px;
+background: #35204d;
+padding: 22px;
+border-radius: 25px;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.display {
+width: 100%;
+height: 90px;
+background: #f2e8ff;
+border-radius: 18px;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+justify-content: flex-end;
+padding: 15px;
+font-size: 38px;
+font-weight: bold;
+color: #35204d;
+overflow: hidden;
+word-break: break-all;
+}
+
+.buttons {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+}
+
+button {
+height: 70px;
+border: none;
+border-radius: 17px;
+background: #f2e8ff;
+color: #35204d;
+font-size: 25px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+}
+
+button:hover {
+filter: brightness(0.9);
+}
+
+button:active {
+transform: scale(0.95);
+}
+
+.clear {
+background: #e875a5;
+}
+
+.operator {
+background: #ad8bd5;
+}
+
+.equal {
+background: #ad8bd5;
+grid-column: span 1;
+}
+
+.ce {
+background: #f2e8ff;
+grid-column: span 2;
+}
+
+.calculator p {
+text-align: center;
+color: #f2e8ff;
+margin-top: 25px;
+font-size: 14px;
+letter-spacing: 1px;
+}
+
+@media (max-width: 400px) {
+.calculator {
+padding: 15px;
+}
+
+button {
+    height: 60px;
+    font-size: 21px;
+}
+
+.buttons {
+    gap: 9px;
+}
+
+}
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+body {
+    padding: 15px;
+}
+
+h1 {
+    font-size: 25px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    padding: 18px;
+    border-radius: 22px;
+}
+
+.display {
+    height: 85px;
+    font-size: 32px;
+}
+
+.buttons {
+    gap: 10px;
+}
+
+button {
+    height: 65px;
+    font-size: 22px;
+    border-radius: 15px;
+}
+
+.calculator p {
+    font-size: 12px;
+}
+
+}
