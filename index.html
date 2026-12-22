@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Calculator</title>
-
+    <title>My Scientific Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,26 +13,66 @@
 
     <div class="calculator">
 
-        <div class="display" id="display">
-            0
+        <div class="mode-switch">
+            <button id="standardMode" class="mode active"
+                onclick="setMode('standard')">Standard</button>
+            <button id="scientificMode" class="mode"
+                onclick="setMode('scientific')">Scientific</button>
+        </div>
+
+        <div class="display">
+            <div id="expression"></div>
+            <div id="display">0</div>
+        </div>
+
+        <div class="angle-switch">
+            <button id="degBtn" class="angle active"
+                onclick="setAngle('DEG')">DEG</button>
+            <button id="radBtn" class="angle"
+                onclick="setAngle('RAD')">RAD</button>
         </div>
 
         <div class="buttons">
 
+            <button class="scientific" onclick="insertFunction('sin')">sin</button>
+            <button class="scientific" onclick="insertFunction('cos')">cos</button>
+            <button class="scientific" onclick="insertFunction('tan')">tan</button>
+            <button class="scientific" onclick="insertFunction('sqrt')">√</button>
+
+            <button class="scientific" onclick="insertFunction('asin')">sin⁻¹</button>
+            <button class="scientific" onclick="insertFunction('acos')">cos⁻¹</button>
+            <button class="scientific" onclick="insertFunction('atan')">tan⁻¹</button>
+            <button class="scientific" onclick="insertText('^')">xʸ</button>
+
+            <button class="scientific" onclick="insertFunction('log')">log</button>
+            <button class="scientific" onclick="insertFunction('ln')">ln</button>
+            <button class="scientific" onclick="insertText('^2')">x²</button>
+            <button class="scientific" onclick="insertText('^3')">x³</button>
+
+            <button class="scientific" onclick="insertText('π')">π</button>
+            <button class="scientific" onclick="insertText('e')">e</button>
+            <button class="scientific" onclick="insertText('!')">n!</button>
+            <button class="scientific" onclick="insertText('1/(')">1/x</button>
+
+            <button class="scientific" onclick="insertText('(')">(</button>
+            <button class="scientific" onclick="insertText(')')">)</button>
+            <button class="scientific" onclick="insertText('%')">%</button>
+            <button class="scientific" onclick="insertText('∛(')">∛</button>
+
             <button class="clear" onclick="clearDisplay()">C</button>
             <button onclick="backspace()">⌫</button>
-            <button class="operator" onclick="chooseOperator('-')">−</button>
-            <button class="operator" onclick="chooseOperator('+')">+</button>
+            <button class="operator" onclick="insertText('−')">−</button>
+            <button class="operator" onclick="insertText('+')">+</button>
 
             <button onclick="appendNumber('7')">7</button>
             <button onclick="appendNumber('8')">8</button>
             <button onclick="appendNumber('9')">9</button>
-            <button onclick="toggleSign()">±</button>
+            <button class="operator" onclick="insertText('÷')">÷</button>
 
             <button onclick="appendNumber('4')">4</button>
             <button onclick="appendNumber('5')">5</button>
             <button onclick="appendNumber('6')">6</button>
-            <button onclick="appendDecimal()">.</button>
+            <button class="operator" onclick="insertText('×')">×</button>
 
             <button onclick="appendNumber('1')">1</button>
             <button onclick="appendNumber('2')">2</button>
@@ -44,11 +81,22 @@
 
             <button onclick="appendNumber('0')">0</button>
             <button onclick="appendNumber('00')">00</button>
+            <button onclick="appendDecimal()">.</button>
+            <button onclick="toggleSign()">±</button>
+
             <button class="ce" onclick="clearEntry()">CE</button>
 
         </div>
 
-        <p>ADDITION & SUBTRACTION</p>
+        <div class="history">
+            <div class="history-heading">
+                <h3>Calculation History</h3>
+                <button onclick="clearHistory()">Clear History</button>
+            </div>
+            <div id="historyList">No history yet</div>
+        </div>
+
+        <p>STANDARD & SCIENTIFIC CALCULATOR</p>
 
     </div>
 
@@ -56,6 +104,4 @@
 
 </body>
 </html>
-
-
 
